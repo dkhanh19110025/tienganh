@@ -1,0 +1,8 @@
+# Bản nháp nội dung tuần 1, app không đọc
+noi-dung-duyet.md
+cau-dien-tu-duyet.md
+hoi-dap-duyet.md
+# Cài đặt riêng của máy
+.claude/
+# Kết quả build
+dist/

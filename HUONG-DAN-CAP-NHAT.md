@@ -11,7 +11,7 @@ Không bắt người dùng duyệt từng câu: họ đang học nên không đ
 ## Nội dung nằm ở đâu
 
 Chỉ sửa **`data/lessons.json`**. Không cần sửa code.
-Các file `noi-dung-duyet.md`, `cau-dien-tu-duyet.md`, `hoi-dap-duyet.md` là bản nháp tuần 1, đã cũ, app không đọc.
+Các file `*-duyet.md` trên máy là bản nháp tuần 1, đã cũ, app không đọc và không đưa lên git.
 
 ```json
 {
@@ -65,7 +65,7 @@ Các file `noi-dung-duyet.md`, `cau-dien-tu-duyet.md`, `hoi-dap-duyet.md` là b�
 3. Viết nội dung mới và **tăng `week` lên 1**. Quên bước này thì tiến độ tuần cũ lẫn sang tuần mới.
 4. Chạy `node test.js`, phải ra `OK`.
 5. Mở thử app (cấu hình `tienganh` trong `.claude/launch.json`), kiểm tra một ngày và ngày 7.
-6. Nếu app đã đưa lên mạng thì đăng bản mới, sau khi người dùng đồng ý.
+6. Đăng bản mới: commit và push lên GitHub (sau khi người dùng đồng ý). Netlify đã nối với kho thì tự đăng theo `netlify.toml`.
 
 Khi tuần mới được đăng, tuần cũ không còn hiện trong app (chưa có chức năng chọn tuần).
 
