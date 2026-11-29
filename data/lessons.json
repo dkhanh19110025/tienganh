@@ -1,0 +1,1269 @@
+{
+  "week": 1,
+  "days": [
+    {
+      "day": 1,
+      "topic": "Chào hỏi, giới thiệu (phần 1)",
+      "words": [
+        {
+          "word": "hello",
+          "ipa": "/həˈləʊ/",
+          "meaning": "xin chào",
+          "example": "Hello, I'm Lan.",
+          "fill": "\"___\" is a more formal way to say \"hi\".",
+          "vi": "xin chào",
+          "accept": [
+            "xin chào",
+            "chào"
+          ],
+          "why": "\"Hello\" là cách chào trang trọng hơn \"hi\"."
+        },
+        {
+          "word": "name",
+          "ipa": "/neɪm/",
+          "meaning": "tên",
+          "example": "My name is Nam.",
+          "fill": "My ___ is Lan, L-A-N.",
+          "vi": "tên",
+          "accept": [
+            "tên",
+            "cái tên"
+          ],
+          "why": "Tên mình là Lan, L-A-N. Đánh vần \"L-A-N\" cho thấy đang nói về tên."
+        },
+        {
+          "word": "meet",
+          "ipa": "/miːt/",
+          "meaning": "gặp",
+          "example": "Nice to meet you.",
+          "fill": "Hello, I'm Nam. Nice to ___ you.",
+          "vi": "gặp gỡ",
+          "accept": [
+            "gặp",
+            "gặp gỡ"
+          ],
+          "why": "Xin chào, mình là Nam. Rất vui được gặp bạn. \"Nice to meet you\" là câu cố định khi mới quen."
+        },
+        {
+          "word": "from",
+          "ipa": "/frɒm/",
+          "meaning": "từ (đâu đến)",
+          "example": "I'm from Vietnam.",
+          "fill": "I come ___ Vietnam.",
+          "vi": "từ (đâu đến)",
+          "accept": [
+            "từ"
+          ],
+          "why": "Mình đến từ Việt Nam. \"Come from\" nghĩa là đến từ."
+        },
+        {
+          "word": "live",
+          "ipa": "/lɪv/",
+          "meaning": "sống",
+          "example": "I live in Hanoi.",
+          "fill": "I ___ in a small house with my family.",
+          "vi": "sống, ở",
+          "accept": [
+            "sống",
+            "ở",
+            "sinh sống"
+          ],
+          "why": "Mình sống trong một ngôi nhà nhỏ cùng gia đình. \"Live in\" là sống ở."
+        },
+        {
+          "word": "hi",
+          "ipa": "/haɪ/",
+          "meaning": "chào (thân mật)",
+          "example": "Hi, Nam!",
+          "fill": "\"Hello\" is formal. With friends, we often just say \"___\".",
+          "vi": "chào (thân mật)",
+          "accept": [
+            "chào",
+            "xin chào"
+          ],
+          "why": "\"Hello\" trang trọng. Với bạn bè, ta thường chỉ nói \"hi\"."
+        },
+        {
+          "word": "goodbye",
+          "ipa": "/ˌɡʊdˈbaɪ/",
+          "meaning": "tạm biệt",
+          "example": "Goodbye, see you soon.",
+          "fill": "I'm leaving now. ___, see you next week!",
+          "vi": "tạm biệt",
+          "accept": [
+            "tạm biệt",
+            "chào tạm biệt"
+          ],
+          "why": "Mình đi đây. Tạm biệt, hẹn gặp tuần sau! \"I'm leaving\" cho thấy đang chia tay.",
+          "also": [
+            "bye"
+          ]
+        },
+        {
+          "word": "nice",
+          "ipa": "/naɪs/",
+          "meaning": "dễ chịu, tốt",
+          "example": "She is very nice.",
+          "fill": "My new neighbour always smiles and helps me. He is a very ___ man.",
+          "vi": "tử tế, dễ chịu",
+          "accept": [
+            "tốt",
+            "dễ chịu",
+            "tử tế",
+            "dễ mến",
+            "đẹp"
+          ],
+          "why": "Người hàng xóm mới luôn cười và giúp mình. Anh ấy rất dễ mến.",
+          "also": [
+            "kind",
+            "good"
+          ]
+        },
+        {
+          "word": "city",
+          "ipa": "/ˈsɪti/",
+          "meaning": "thành phố",
+          "example": "Hanoi is a big city.",
+          "fill": "Hanoi is the capital ___ of Vietnam.",
+          "vi": "thành phố",
+          "accept": [
+            "thành phố"
+          ],
+          "why": "Hà Nội là thủ đô của Việt Nam. \"Capital city\" là thành phố thủ đô."
+        },
+        {
+          "word": "country",
+          "ipa": "/ˈkʌntri/",
+          "meaning": "đất nước",
+          "example": "Which country are you from?",
+          "fill": "Japan is a ___ in Asia.",
+          "vi": "đất nước",
+          "accept": [
+            "đất nước",
+            "nước",
+            "quốc gia"
+          ],
+          "why": "Nhật Bản là một đất nước ở châu Á.",
+          "also": [
+            "nation"
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "en": "Nice to meet you.",
+          "vi": "Rất vui được gặp bạn."
+        },
+        {
+          "en": "What's your name?",
+          "vi": "Bạn tên gì?"
+        },
+        {
+          "en": "Where are you from?",
+          "vi": "Bạn đến từ đâu?"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "en": "Hello! What's your name?",
+          "vi": "Xin chào! Bạn tên gì?"
+        },
+        {
+          "speaker": "B",
+          "en": "I'm Nam. Nice to meet you.",
+          "vi": "Mình là Nam. Rất vui được gặp bạn."
+        },
+        {
+          "speaker": "A",
+          "en": "Nice to meet you too. Where are you from?",
+          "vi": "Mình cũng rất vui được gặp bạn. Bạn đến từ đâu?"
+        },
+        {
+          "speaker": "B",
+          "en": "I'm from Vietnam. I live in Hanoi.",
+          "vi": "Mình đến từ Việt Nam. Mình sống ở Hà Nội."
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "topic": "Chào hỏi, giới thiệu (phần 2)",
+      "words": [
+        {
+          "word": "work",
+          "ipa": "/wɜːk/",
+          "meaning": "làm việc",
+          "example": "I work in an office.",
+          "fill": "I ___ in an office from Monday to Friday.",
+          "vi": "làm việc",
+          "accept": [
+            "làm việc",
+            "làm"
+          ],
+          "why": "Mình làm việc ở văn phòng từ thứ Hai đến thứ Sáu."
+        },
+        {
+          "word": "job",
+          "ipa": "/dʒɒb/",
+          "meaning": "công việc",
+          "example": "What's your job?",
+          "fill": "She doesn't like her boss, so she is looking for a new ___.",
+          "vi": "công việc, nghề",
+          "accept": [
+            "công việc",
+            "việc làm",
+            "nghề",
+            "nghề nghiệp"
+          ],
+          "why": "Cô ấy không thích sếp nên đang tìm việc mới."
+        },
+        {
+          "word": "student",
+          "ipa": "/ˈstjuːdnt/",
+          "meaning": "học sinh, sinh viên",
+          "example": "I'm a student.",
+          "fill": "I'm a ___ at a university.",
+          "vi": "học sinh, sinh viên",
+          "accept": [
+            "học sinh",
+            "sinh viên"
+          ],
+          "why": "Mình là sinh viên đại học. Sau \"a\" là danh từ chỉ người."
+        },
+        {
+          "word": "study",
+          "ipa": "/ˈstʌdi/",
+          "meaning": "học",
+          "example": "I study English every day.",
+          "fill": "I ___ for my English test every night.",
+          "vi": "học tập",
+          "accept": [
+            "học",
+            "học tập",
+            "nghiên cứu"
+          ],
+          "why": "Tối nào mình cũng học để thi tiếng Anh. \"Study for a test\" là ôn thi."
+        },
+        {
+          "word": "school",
+          "ipa": "/skuːl/",
+          "meaning": "trường học",
+          "example": "My school is near my house.",
+          "fill": "Children go to ___ to learn.",
+          "vi": "trường học",
+          "accept": [
+            "trường",
+            "trường học"
+          ],
+          "why": "Trẻ em đến trường để học."
+        },
+        {
+          "word": "speak",
+          "ipa": "/spiːk/",
+          "meaning": "nói (ngôn ngữ)",
+          "example": "I speak Vietnamese.",
+          "fill": "Can you ___ more slowly, please?",
+          "vi": "nói (ngôn ngữ)",
+          "accept": [
+            "nói",
+            "nói chuyện"
+          ],
+          "why": "Bạn nói chậm hơn được không? \"Slowly\" đi với việc nói.",
+          "also": [
+            "talk"
+          ]
+        },
+        {
+          "word": "language",
+          "ipa": "/ˈlæŋɡwɪdʒ/",
+          "meaning": "ngôn ngữ",
+          "example": "English is a useful language.",
+          "fill": "English is my second ___.",
+          "vi": "ngôn ngữ",
+          "accept": [
+            "ngôn ngữ",
+            "tiếng"
+          ],
+          "why": "Tiếng Anh là ngôn ngữ thứ hai của mình."
+        },
+        {
+          "word": "like",
+          "ipa": "/laɪk/",
+          "meaning": "thích",
+          "example": "I like music.",
+          "fill": "I ___ music very much.",
+          "vi": "thích",
+          "accept": [
+            "thích"
+          ],
+          "why": "Mình rất thích âm nhạc.",
+          "also": [
+            "love",
+            "enjoy"
+          ]
+        },
+        {
+          "word": "old",
+          "ipa": "/əʊld/",
+          "meaning": "già, cũ; (bao nhiêu) tuổi",
+          "example": "How old are you?",
+          "fill": "How ___ are you?",
+          "vi": "già, cũ",
+          "accept": [
+            "già",
+            "cũ",
+            "tuổi"
+          ],
+          "why": "Bạn bao nhiêu tuổi? \"How old\" dùng để hỏi tuổi."
+        },
+        {
+          "word": "year",
+          "ipa": "/jɪə/",
+          "meaning": "năm",
+          "example": "I'm twenty years old.",
+          "fill": "There are twelve months in a ___.",
+          "vi": "năm",
+          "accept": [
+            "năm"
+          ],
+          "why": "Một năm có mười hai tháng."
+        }
+      ],
+      "phrases": [
+        {
+          "en": "What do you do?",
+          "vi": "Bạn làm nghề gì?"
+        },
+        {
+          "en": "How old are you?",
+          "vi": "Bạn bao nhiêu tuổi?"
+        },
+        {
+          "en": "Do you speak English?",
+          "vi": "Bạn có nói tiếng Anh không?"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "en": "What do you do, Nam?",
+          "vi": "Nam làm nghề gì?"
+        },
+        {
+          "speaker": "B",
+          "en": "I'm a student. I study at a university. And you?",
+          "vi": "Mình là sinh viên. Mình học ở một trường đại học. Còn bạn?"
+        },
+        {
+          "speaker": "A",
+          "en": "I work in a shop. Do you speak English?",
+          "vi": "Mình làm ở một cửa hàng. Bạn có nói tiếng Anh không?"
+        },
+        {
+          "speaker": "B",
+          "en": "A little. I study it every day.",
+          "vi": "Một chút thôi. Mình học mỗi ngày."
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "topic": "Hỏi thăm, xã giao (phần 1)",
+      "words": [
+        {
+          "word": "today",
+          "ipa": "/təˈdeɪ/",
+          "meaning": "hôm nay",
+          "example": "I'm busy today.",
+          "fill": "Yesterday was Monday, so ___ is Tuesday.",
+          "vi": "hôm nay",
+          "accept": [
+            "hôm nay"
+          ],
+          "why": "Hôm qua là thứ Hai, vậy hôm nay là thứ Ba."
+        },
+        {
+          "word": "busy",
+          "ipa": "/ˈbɪzi/",
+          "meaning": "bận",
+          "example": "Are you busy?",
+          "fill": "I can't talk now. I have too many things to do. I'm very ___.",
+          "vi": "bận",
+          "accept": [
+            "bận",
+            "bận rộn"
+          ],
+          "why": "Giờ mình không nói chuyện được vì có quá nhiều việc. Mình rất bận."
+        },
+        {
+          "word": "tired",
+          "ipa": "/ˈtaɪəd/",
+          "meaning": "mệt",
+          "example": "I'm a bit tired.",
+          "fill": "I didn't sleep last night, so I'm very ___.",
+          "vi": "mệt",
+          "accept": [
+            "mệt",
+            "mệt mỏi"
+          ],
+          "why": "Tối qua mình không ngủ nên rất mệt.",
+          "also": [
+            "sleepy"
+          ]
+        },
+        {
+          "word": "great",
+          "ipa": "/ɡreɪt/",
+          "meaning": "tuyệt",
+          "example": "That's great!",
+          "fill": "You passed the test? That's ___ news!",
+          "vi": "tuyệt vời",
+          "accept": [
+            "tuyệt",
+            "tuyệt vời",
+            "tốt"
+          ],
+          "why": "Bạn thi đỗ rồi à? Tin tuyệt quá!",
+          "also": [
+            "good",
+            "wonderful"
+          ]
+        },
+        {
+          "word": "weekend",
+          "ipa": "/ˌwiːkˈend/",
+          "meaning": "cuối tuần",
+          "example": "Have a nice weekend.",
+          "fill": "Saturday and Sunday are the ___.",
+          "vi": "cuối tuần",
+          "accept": [
+            "cuối tuần"
+          ],
+          "why": "Thứ Bảy và Chủ nhật là cuối tuần."
+        },
+        {
+          "word": "fine",
+          "ipa": "/faɪn/",
+          "meaning": "ổn, khỏe",
+          "example": "I'm fine, thanks.",
+          "fill": "How are you? I'm ___, thanks.",
+          "vi": "ổn, khỏe",
+          "accept": [
+            "ổn",
+            "khỏe",
+            "tốt",
+            "khoẻ"
+          ],
+          "why": "Bạn khỏe không? Mình khỏe, cảm ơn. \"I'm fine, thanks\" là câu đáp quen thuộc.",
+          "also": [
+            "good",
+            "well",
+            "ok",
+            "okay"
+          ]
+        },
+        {
+          "word": "thanks",
+          "ipa": "/θæŋks/",
+          "meaning": "cảm ơn",
+          "example": "Thanks for your help.",
+          "fill": "___ for your help!",
+          "vi": "cảm ơn",
+          "accept": [
+            "cảm ơn",
+            "cám ơn"
+          ],
+          "why": "Cảm ơn bạn đã giúp! \"Thanks for\" là cảm ơn vì điều gì.",
+          "also": [
+            "thank you"
+          ]
+        },
+        {
+          "word": "sorry",
+          "ipa": "/ˈsɒri/",
+          "meaning": "xin lỗi; tiếc",
+          "example": "Sorry, I'm late.",
+          "fill": "I'm ___ I broke your cup.",
+          "vi": "xin lỗi",
+          "accept": [
+            "xin lỗi",
+            "tiếc",
+            "lấy làm tiếc"
+          ],
+          "why": "Mình xin lỗi vì làm vỡ cốc của bạn."
+        },
+        {
+          "word": "happy",
+          "ipa": "/ˈhæpi/",
+          "meaning": "vui",
+          "example": "I'm happy to see you.",
+          "fill": "She is smiling because she is very ___.",
+          "vi": "vui vẻ, hạnh phúc",
+          "accept": [
+            "vui",
+            "vui vẻ",
+            "hạnh phúc"
+          ],
+          "why": "Cô ấy đang cười vì rất vui. \"Smiling\" cho thấy cảm xúc vui.",
+          "also": [
+            "glad"
+          ]
+        },
+        {
+          "word": "morning",
+          "ipa": "/ˈmɔːnɪŋ/",
+          "meaning": "buổi sáng",
+          "example": "Good morning!",
+          "fill": "I eat breakfast in the ___.",
+          "vi": "buổi sáng",
+          "accept": [
+            "buổi sáng",
+            "sáng"
+          ],
+          "why": "Mình ăn sáng vào buổi sáng. \"Breakfast\" là bữa sáng."
+        }
+      ],
+      "phrases": [
+        {
+          "en": "How are you?",
+          "vi": "Bạn khỏe không?"
+        },
+        {
+          "en": "I'm fine, thanks. And you?",
+          "vi": "Mình khỏe, cảm ơn. Còn bạn?"
+        },
+        {
+          "en": "How was your weekend?",
+          "vi": "Cuối tuần của bạn thế nào?"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "en": "Good morning! How are you?",
+          "vi": "Chào buổi sáng! Bạn khỏe không?"
+        },
+        {
+          "speaker": "B",
+          "en": "I'm fine, thanks. But I'm a bit tired today.",
+          "vi": "Mình khỏe, cảm ơn. Nhưng hôm nay hơi mệt."
+        },
+        {
+          "speaker": "A",
+          "en": "Sorry to hear that. Are you busy?",
+          "vi": "Tiếc quá. Bạn có bận không?"
+        },
+        {
+          "speaker": "B",
+          "en": "Yes, very busy. But the weekend is coming!",
+          "vi": "Có, bận lắm. Nhưng sắp đến cuối tuần rồi!"
+        },
+        {
+          "speaker": "A",
+          "en": "Great!",
+          "vi": "Tuyệt!"
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "topic": "Hỏi thăm, xã giao (phần 2)",
+      "words": [
+        {
+          "word": "weather",
+          "ipa": "/ˈweðə/",
+          "meaning": "thời tiết",
+          "example": "The weather is nice today.",
+          "fill": "The ___ is sunny and warm today.",
+          "vi": "thời tiết",
+          "accept": [
+            "thời tiết"
+          ],
+          "why": "Thời tiết hôm nay nắng và ấm."
+        },
+        {
+          "word": "hot",
+          "ipa": "/hɒt/",
+          "meaning": "nóng",
+          "example": "It's very hot.",
+          "fill": "Be careful, the soup is very ___. It can burn you.",
+          "vi": "nóng",
+          "accept": [
+            "nóng"
+          ],
+          "why": "Cẩn thận, súp nóng lắm, có thể làm bạn bỏng."
+        },
+        {
+          "word": "cold",
+          "ipa": "/kəʊld/",
+          "meaning": "lạnh",
+          "example": "It's cold this morning.",
+          "fill": "Wear a warm coat because it's ___ outside.",
+          "vi": "lạnh",
+          "accept": [
+            "lạnh"
+          ],
+          "why": "Mặc áo ấm vào vì ngoài trời lạnh."
+        },
+        {
+          "word": "rain",
+          "ipa": "/reɪn/",
+          "meaning": "mưa",
+          "example": "It may rain later.",
+          "fill": "Take an umbrella. I think it will ___.",
+          "vi": "mưa",
+          "accept": [
+            "mưa",
+            "cơn mưa"
+          ],
+          "why": "Mang ô đi. Mình nghĩ trời sẽ mưa. \"Umbrella\" là cái ô."
+        },
+        {
+          "word": "free",
+          "ipa": "/friː/",
+          "meaning": "rảnh; miễn phí",
+          "example": "Are you free tomorrow?",
+          "fill": "You don't pay any money. It's ___.",
+          "vi": "rảnh; miễn phí",
+          "accept": [
+            "rảnh",
+            "rảnh rỗi",
+            "miễn phí"
+          ],
+          "why": "Bạn không phải trả tiền. Nó miễn phí."
+        },
+        {
+          "word": "plan",
+          "ipa": "/plæn/",
+          "meaning": "kế hoạch",
+          "example": "Do you have any plans?",
+          "fill": "We need a ___ for our trip: where to go and when.",
+          "vi": "kế hoạch",
+          "accept": [
+            "kế hoạch",
+            "dự định"
+          ],
+          "why": "Chúng ta cần một kế hoạch cho chuyến đi: đi đâu và khi nào."
+        },
+        {
+          "word": "fun",
+          "ipa": "/fʌn/",
+          "meaning": "vui, niềm vui",
+          "example": "The party was fun.",
+          "fill": "The party was great ___. We laughed a lot.",
+          "vi": "niềm vui, sự thú vị",
+          "accept": [
+            "vui",
+            "niềm vui",
+            "thú vị",
+            "sự thú vị"
+          ],
+          "why": "Bữa tiệc rất vui. Chúng mình cười nhiều lắm."
+        },
+        {
+          "word": "see",
+          "ipa": "/siː/",
+          "meaning": "thấy, gặp",
+          "example": "See you later!",
+          "fill": "I wear glasses because I can't ___ well.",
+          "vi": "nhìn thấy",
+          "accept": [
+            "thấy",
+            "nhìn",
+            "nhìn thấy",
+            "gặp"
+          ],
+          "why": "Mình đeo kính vì không nhìn rõ."
+        },
+        {
+          "word": "later",
+          "ipa": "/ˈleɪtə/",
+          "meaning": "sau, lát nữa",
+          "example": "Call me later.",
+          "fill": "I'm busy now. I will call you ___.",
+          "vi": "sau, lát nữa",
+          "accept": [
+            "sau",
+            "lát nữa",
+            "sau này",
+            "muộn hơn"
+          ],
+          "why": "Giờ mình bận. Lát nữa mình gọi bạn."
+        },
+        {
+          "word": "tomorrow",
+          "ipa": "/təˈmɒrəʊ/",
+          "meaning": "ngày mai",
+          "example": "See you tomorrow.",
+          "fill": "Today is Friday, so ___ is Saturday.",
+          "vi": "ngày mai",
+          "accept": [
+            "ngày mai",
+            "mai"
+          ],
+          "why": "Hôm nay là thứ Sáu, vậy ngày mai là thứ Bảy."
+        }
+      ],
+      "phrases": [
+        {
+          "en": "Are you free tomorrow?",
+          "vi": "Mai bạn rảnh không?"
+        },
+        {
+          "en": "What are your plans for the weekend?",
+          "vi": "Cuối tuần bạn có kế hoạch gì?"
+        },
+        {
+          "en": "See you later!",
+          "vi": "Hẹn gặp lại sau!"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "en": "It's so hot today!",
+          "vi": "Hôm nay nóng quá!"
+        },
+        {
+          "speaker": "B",
+          "en": "Yes. I think it will rain later.",
+          "vi": "Ừ. Mình nghĩ lát nữa sẽ mưa."
+        },
+        {
+          "speaker": "A",
+          "en": "Are you free tomorrow?",
+          "vi": "Mai bạn rảnh không?"
+        },
+        {
+          "speaker": "B",
+          "en": "Yes, I have no plans.",
+          "vi": "Có, mình không có kế hoạch gì."
+        },
+        {
+          "speaker": "A",
+          "en": "Let's go for coffee. It will be fun.",
+          "vi": "Đi uống cà phê đi. Sẽ vui lắm."
+        },
+        {
+          "speaker": "B",
+          "en": "Sure! See you tomorrow.",
+          "vi": "Được! Mai gặp nhé."
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "topic": "Ăn uống, gọi món (phần 1)",
+      "words": [
+        {
+          "word": "hungry",
+          "ipa": "/ˈhʌŋɡri/",
+          "meaning": "đói",
+          "example": "I'm hungry.",
+          "fill": "I didn't have breakfast, so I'm very ___.",
+          "vi": "đói",
+          "accept": [
+            "đói",
+            "đói bụng"
+          ],
+          "why": "Mình chưa ăn sáng nên rất đói."
+        },
+        {
+          "word": "eat",
+          "ipa": "/iːt/",
+          "meaning": "ăn",
+          "example": "Let's eat now.",
+          "fill": "I'm hungry. I want to ___ something.",
+          "vi": "ăn",
+          "accept": [
+            "ăn"
+          ],
+          "why": "Mình đói. Mình muốn ăn gì đó."
+        },
+        {
+          "word": "drink",
+          "ipa": "/drɪŋk/",
+          "meaning": "uống; đồ uống",
+          "example": "What do you want to drink?",
+          "fill": "I'm thirsty. I need something to ___.",
+          "vi": "uống; đồ uống",
+          "accept": [
+            "uống",
+            "đồ uống",
+            "thức uống"
+          ],
+          "why": "Mình khát. Mình cần gì đó để uống. \"Thirsty\" là khát."
+        },
+        {
+          "word": "water",
+          "ipa": "/ˈwɔːtə/",
+          "meaning": "nước",
+          "example": "A glass of water, please.",
+          "fill": "Fish live in ___.",
+          "vi": "nước (để uống)",
+          "accept": [
+            "nước",
+            "nước lọc"
+          ],
+          "why": "Cá sống dưới nước."
+        },
+        {
+          "word": "coffee",
+          "ipa": "/ˈkɒfi/",
+          "meaning": "cà phê",
+          "example": "I drink coffee every morning.",
+          "fill": "This ___ is made from roasted beans.",
+          "vi": "cà phê",
+          "accept": [
+            "cà phê",
+            "cafe"
+          ],
+          "why": "Cà phê được làm từ hạt rang."
+        },
+        {
+          "word": "rice",
+          "ipa": "/raɪs/",
+          "meaning": "cơm, gạo",
+          "example": "I eat rice every day.",
+          "fill": "Vietnamese farmers grow ___ in wet fields.",
+          "vi": "cơm, gạo",
+          "accept": [
+            "cơm",
+            "gạo",
+            "lúa"
+          ],
+          "why": "Nông dân Việt Nam trồng lúa trên ruộng nước. \"Rice\" vừa là lúa, gạo, vừa là cơm."
+        },
+        {
+          "word": "food",
+          "ipa": "/fuːd/",
+          "meaning": "đồ ăn",
+          "example": "I love Vietnamese food.",
+          "fill": "Pizza is my favourite ___.",
+          "vi": "đồ ăn",
+          "accept": [
+            "đồ ăn",
+            "thức ăn",
+            "món ăn"
+          ],
+          "why": "Pizza là món ăn mình thích nhất.",
+          "also": [
+            "dish",
+            "meal"
+          ]
+        },
+        {
+          "word": "menu",
+          "ipa": "/ˈmenjuː/",
+          "meaning": "thực đơn",
+          "example": "Can I see the menu?",
+          "fill": "The waiter gave us the ___ so we could choose our dishes.",
+          "vi": "thực đơn",
+          "accept": [
+            "thực đơn"
+          ],
+          "why": "Phục vụ đưa thực đơn để chúng mình chọn món."
+        },
+        {
+          "word": "want",
+          "ipa": "/wɒnt/",
+          "meaning": "muốn",
+          "example": "I want some tea.",
+          "fill": "I don't ___ any tea, thank you.",
+          "vi": "muốn",
+          "accept": [
+            "muốn"
+          ],
+          "why": "Mình không muốn uống trà, cảm ơn. Sau \"don't\" dùng động từ nguyên mẫu.",
+          "also": [
+            "need"
+          ]
+        },
+        {
+          "word": "delicious",
+          "ipa": "/dɪˈlɪʃəs/",
+          "meaning": "ngon",
+          "example": "This soup is delicious.",
+          "fill": "Mmm! This cake tastes ___.",
+          "vi": "ngon",
+          "accept": [
+            "ngon",
+            "ngon miệng"
+          ],
+          "why": "Ưm! Bánh này ngon quá. \"Mmm\" và \"tastes\" nói về vị.",
+          "also": [
+            "yummy",
+            "tasty",
+            "good"
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "en": "Can I see the menu, please?",
+          "vi": "Cho tôi xem thực đơn được không?"
+        },
+        {
+          "en": "I'd like a coffee, please.",
+          "vi": "Cho tôi một ly cà phê."
+        },
+        {
+          "en": "What do you want to eat?",
+          "vi": "Bạn muốn ăn gì?"
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "en": "I'm hungry. Let's eat.",
+          "vi": "Mình đói rồi. Đi ăn thôi."
+        },
+        {
+          "speaker": "B",
+          "en": "OK. Can I see the menu, please?",
+          "vi": "Được. Cho mình xem thực đơn nhé?"
+        },
+        {
+          "speaker": "A",
+          "en": "Here you are. What do you want to eat?",
+          "vi": "Đây. Bạn muốn ăn gì?"
+        },
+        {
+          "speaker": "B",
+          "en": "Chicken rice, please. And a glass of water.",
+          "vi": "Cơm gà nhé. Và một ly nước."
+        },
+        {
+          "speaker": "A",
+          "en": "Good choice. The food here is delicious.",
+          "vi": "Chọn hay đấy. Đồ ăn ở đây ngon lắm."
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "topic": "Ăn uống, gọi món (phần 2)",
+      "words": [
+        {
+          "word": "order",
+          "ipa": "/ˈɔːdə/",
+          "meaning": "gọi món; đơn",
+          "example": "Are you ready to order?",
+          "fill": "Are you ready to ___? I can take it now.",
+          "vi": "gọi món",
+          "accept": [
+            "gọi món",
+            "đặt",
+            "đơn hàng",
+            "đặt hàng"
+          ],
+          "why": "Quý khách gọi món được chưa? Tôi ghi ngay đây."
+        },
+        {
+          "word": "bill",
+          "ipa": "/bɪl/",
+          "meaning": "hóa đơn",
+          "example": "Can I have the bill, please?",
+          "fill": "We finished our meal. Can we have the ___, please?",
+          "vi": "hóa đơn",
+          "accept": [
+            "hóa đơn",
+            "hoá đơn"
+          ],
+          "why": "Chúng tôi ăn xong rồi. Cho xin hóa đơn.",
+          "also": [
+            "check"
+          ]
+        },
+        {
+          "word": "pay",
+          "ipa": "/peɪ/",
+          "meaning": "trả tiền",
+          "example": "Can I pay by card?",
+          "fill": "You must ___ for the food before you leave.",
+          "vi": "trả tiền",
+          "accept": [
+            "trả",
+            "trả tiền",
+            "thanh toán"
+          ],
+          "why": "Bạn phải trả tiền đồ ăn trước khi về."
+        },
+        {
+          "word": "price",
+          "ipa": "/praɪs/",
+          "meaning": "giá",
+          "example": "What's the price?",
+          "fill": "The ___ of this shirt is ten dollars.",
+          "vi": "giá cả",
+          "accept": [
+            "giá",
+            "giá cả",
+            "giá tiền"
+          ],
+          "why": "Giá cái áo này là mười đô."
+        },
+        {
+          "word": "cheap",
+          "ipa": "/tʃiːp/",
+          "meaning": "rẻ",
+          "example": "This place is cheap.",
+          "fill": "It costs only one dollar. It's very ___.",
+          "vi": "rẻ",
+          "accept": [
+            "rẻ"
+          ],
+          "why": "Nó chỉ một đô. Rẻ quá."
+        },
+        {
+          "word": "expensive",
+          "ipa": "/ɪkˈspensɪv/",
+          "meaning": "đắt",
+          "example": "The steak is expensive.",
+          "fill": "I can't buy that car. It's too ___.",
+          "vi": "đắt",
+          "accept": [
+            "đắt",
+            "mắc"
+          ],
+          "why": "Mình không mua nổi xe đó. Nó đắt quá."
+        },
+        {
+          "word": "table",
+          "ipa": "/ˈteɪbl/",
+          "meaning": "cái bàn",
+          "example": "A table for two, please.",
+          "fill": "Please put the plates on the ___.",
+          "vi": "cái bàn",
+          "accept": [
+            "bàn",
+            "cái bàn"
+          ],
+          "why": "Hãy đặt đĩa lên bàn."
+        },
+        {
+          "word": "spicy",
+          "ipa": "/ˈspaɪsi/",
+          "meaning": "cay",
+          "example": "Is it spicy?",
+          "fill": "This food has a lot of chilli. It's very ___.",
+          "vi": "cay",
+          "accept": [
+            "cay"
+          ],
+          "why": "Món này nhiều ớt nên rất cay. \"Chilli\" là ớt.",
+          "also": [
+            "hot"
+          ]
+        },
+        {
+          "word": "more",
+          "ipa": "/mɔː/",
+          "meaning": "thêm, nhiều hơn",
+          "example": "Can I have more rice?",
+          "fill": "I'm still hungry. Can I have some ___ rice?",
+          "vi": "thêm, nhiều hơn",
+          "accept": [
+            "thêm",
+            "nhiều hơn"
+          ],
+          "why": "Mình vẫn đói. Cho mình thêm cơm được không?"
+        },
+        {
+          "word": "waiter",
+          "ipa": "/ˈweɪtə/",
+          "meaning": "bồi bàn nam",
+          "example": "The waiter is very kind.",
+          "fill": "A man who brings food to your table in a restaurant is a ___.",
+          "vi": "bồi bàn nam",
+          "accept": [
+            "bồi bàn",
+            "phục vụ",
+            "người phục vụ",
+            "bồi bàn nam"
+          ],
+          "why": "Người đàn ông bưng đồ ăn ra bàn ở nhà hàng là bồi bàn.",
+          "also": [
+            "server"
+          ]
+        }
+      ],
+      "phrases": [
+        {
+          "en": "A table for two, please.",
+          "vi": "Cho tôi một bàn hai người."
+        },
+        {
+          "en": "Are you ready to order?",
+          "vi": "Quý khách gọi món chưa?"
+        },
+        {
+          "en": "Can I have the bill, please?",
+          "vi": "Cho tôi xin hóa đơn."
+        }
+      ],
+      "dialogue": [
+        {
+          "speaker": "A",
+          "en": "Hello. Are you ready to order?",
+          "vi": "Xin chào. Anh chị gọi món chưa ạ?"
+        },
+        {
+          "speaker": "B",
+          "en": "Yes. Is the beef noodle soup spicy?",
+          "vi": "Rồi. Phở bò có cay không?"
+        },
+        {
+          "speaker": "A",
+          "en": "A little.",
+          "vi": "Hơi cay ạ."
+        },
+        {
+          "speaker": "B",
+          "en": "OK, one beef noodle soup, please.",
+          "vi": "Được, cho tôi một phở bò."
+        },
+        {
+          "speaker": "B",
+          "en": "Can I have the bill, please? Can I pay by card?",
+          "vi": "Cho tôi xin hóa đơn. Trả bằng thẻ được không?"
+        },
+        {
+          "speaker": "A",
+          "en": "Yes, of course.",
+          "vi": "Vâng, được ạ."
+        }
+      ]
+    },
+    {
+      "day": 7,
+      "topic": "Tổng ôn 60 từ",
+      "words": [],
+      "phrases": [],
+      "dialogue": []
+    }
+  ],
+  "questions": [
+    {
+      "day": 1,
+      "q": "What's your name?",
+      "sample": "My name is Nam."
+    },
+    {
+      "day": 1,
+      "q": "Where are you from?",
+      "sample": "I'm from Vietnam."
+    },
+    {
+      "day": 1,
+      "q": "Where do you live?",
+      "sample": "I live in Hanoi."
+    },
+    {
+      "day": 1,
+      "q": "Do you live in a big city?",
+      "sample": "Yes, I do. I live in a big city."
+    },
+    {
+      "day": 2,
+      "q": "What do you do?",
+      "sample": "I'm a student."
+    },
+    {
+      "day": 2,
+      "q": "How old are you?",
+      "sample": "I'm twenty years old."
+    },
+    {
+      "day": 2,
+      "q": "Do you speak English?",
+      "sample": "Yes, a little."
+    },
+    {
+      "day": 2,
+      "q": "What do you like?",
+      "sample": "I like music."
+    },
+    {
+      "day": 3,
+      "q": "How are you?",
+      "sample": "I'm fine, thanks. And you?"
+    },
+    {
+      "day": 3,
+      "q": "How was your weekend?",
+      "sample": "It was great, thanks."
+    },
+    {
+      "day": 3,
+      "q": "Are you busy today?",
+      "sample": "Yes, I'm very busy today."
+    },
+    {
+      "day": 3,
+      "q": "Are you tired?",
+      "sample": "No, I'm not. I'm happy."
+    },
+    {
+      "day": 4,
+      "q": "How is the weather today?",
+      "sample": "It's hot today."
+    },
+    {
+      "day": 4,
+      "q": "Are you free tomorrow?",
+      "sample": "Yes, I'm free tomorrow."
+    },
+    {
+      "day": 4,
+      "q": "What are your plans for the weekend?",
+      "sample": "I have no plans."
+    },
+    {
+      "day": 4,
+      "q": "Do you like rain?",
+      "sample": "No, I don't. I like hot weather."
+    },
+    {
+      "day": 5,
+      "q": "Are you hungry?",
+      "sample": "Yes, I'm very hungry."
+    },
+    {
+      "day": 5,
+      "q": "What do you want to eat?",
+      "sample": "I want chicken rice, please."
+    },
+    {
+      "day": 5,
+      "q": "What do you want to drink?",
+      "sample": "A glass of water, please."
+    },
+    {
+      "day": 5,
+      "q": "Do you like coffee?",
+      "sample": "Yes, I drink coffee every morning."
+    },
+    {
+      "day": 6,
+      "q": "Are you ready to order?",
+      "sample": "Yes. One beef noodle soup, please."
+    },
+    {
+      "day": 6,
+      "q": "Do you like spicy food?",
+      "sample": "Yes, a little."
+    },
+    {
+      "day": 6,
+      "q": "How would you like to pay?",
+      "sample": "By card, please."
+    },
+    {
+      "day": 6,
+      "q": "Is this restaurant expensive?",
+      "sample": "No, it isn't. It's cheap."
+    }
+  ]
+}

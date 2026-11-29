@@ -1,0 +1,13 @@
+{
+  "name": "Học tiếng Anh",
+  "short_name": "Tiếng Anh",
+  "lang": "vi",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5faf9",
+  "theme_color": "#f5faf9",
+  "icons": [
+    { "src": "icons/icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
