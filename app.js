@@ -289,13 +289,14 @@ if (typeof document !== 'undefined') {
       const known = words.length - queue.length;
       view.innerHTML = `${top}<h1 class="eyebrow">Đã nhớ ${known}/${words.length}</h1>${bar(known, words.length, 'Số từ đã nhớ')}
         <button class="flash" id="flip"><span class="face front"><strong lang="en">${w.word}</strong><span class="muted">${w.ipa}</span><small>Chạm để xem nghĩa</small></span>
-        <span class="face rear"><strong>${w.meaning}</strong><span lang="en">${w.example}</span><small>Chạm để lật lại</small></span></button>
+        <span class="face rear"><strong>${w.meaning}</strong><span class="example"${canSpeak ? ` data-say="${esc(w.example)}"` : ''}><span lang="en">${w.example}</span>${canSpeak ? icon('sound') : ''}</span><span class="muted">${w.exampleVi}</span><small>Chạm để lật lại</small></span></button>
         <div class="listen-row">${listen(w.word)}${listen(w.example)}</div>
         <div class="row dock"><button class="btn" id="again">Chưa nhớ</button><button class="btn primary" id="known">Đã nhớ</button></div>`;
       // Nút nghe thứ hai đọc câu ví dụ, ghi chữ để phân biệt.
       view.querySelectorAll('.listen-row .say').forEach((b, k) => b.append(k ? 'Câu ví dụ' : 'Từ'));
       const flip = view.querySelector('#flip');
-      flip.onclick = () => flip.classList.toggle('flipped');
+      // Chạm vào câu ví dụ thì chỉ đọc (listener data-say ở trên), không lật thẻ.
+      flip.onclick = (e) => { if (!e.target.closest('[data-say]')) flip.classList.toggle('flipped'); };
       view.querySelector('#again').onclick = () => { queue.push(queue.shift()); draw(); };
       view.querySelector('#known').onclick = () => { queue.shift(); draw(); };
     };

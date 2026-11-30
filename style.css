@@ -59,6 +59,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rear strong { font-size: 30px; color: var(--accent); }
 .flipped .front { visibility: hidden; transform: rotateY(180deg); }
 .flipped .rear { visibility: visible; transform: none; }
+.example { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.example[data-say] { padding: 8px 16px; border-radius: 18px; background: var(--muted-bg); }
+.example svg { flex: none; width: 24px; height: 24px; }
 .row { display: flex; gap: 12px; }
 /* Nút "Tiếp" luôn nằm ngay trên menu, không cần cuộn. */
 .dock { position: sticky; bottom: calc(84px + env(safe-area-inset-bottom)); }
