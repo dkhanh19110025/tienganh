@@ -78,5 +78,6 @@ Giữ nguyên `week`. Tiến độ lưu theo từ: đổi `word` thì người d
 
 - Ngày 1–6 hoàn thành khi đúng đủ 10/10 ở cả ba trang: Điền từ, Việt → Anh, Anh → Việt.
 - Ngày 7 hoàn thành khi đúng đủ 60/60 ở trang Anh → Việt. Sau đó mở Hỏi đáp (không chấm, không tính tiến độ).
+- Ngày sau bị khóa đến khi hoàn thành mọi ngày trước. Ngày đã mở học lại được. Đổi `word` ở ngày đã xong sẽ khóa lại các ngày sau cho đến khi làm đúng từ mới.
 - Sai thì từ đó quay lại ở lượt sau. Không phân biệt hoa thường; tiếng Việt phải đúng dấu và khoảng cách.
 - Quiz trắc nghiệm chỉ để luyện.

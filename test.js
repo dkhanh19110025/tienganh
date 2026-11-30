@@ -1,7 +1,7 @@
 // Chạy: node test.js (bắt buộc chạy sau mỗi lần sửa data/lessons.json)
 const assert = require('assert');
 const fs = require('fs');
-const { makeQuiz, clash, passed, norm, check, dayStat } = require('./app.js');
+const { makeQuiz, clash, passed, norm, check, dayStat, unlocked } = require('./app.js');
 const { week, days, questions } = require('./data/lessons.json');
 
 assert(Number.isInteger(week) && week >= 1, 'week');
@@ -37,6 +37,10 @@ assert(!dayStat(days, days[0], {}).complete);
 assert(!dayStat(days, days[0], { '1-fill': ten, '1-vien': ten, '1-envi': ten.slice(1) }).complete);
 assert(dayStat(days, days[0], { '1-fill': ten, '1-vien': ten, '1-envi': ten }).complete);
 assert.strictEqual(dayStat(days, days[0], { '1-fill': ['từ cũ đã bị thay'] }).done, 0);
+assert(unlocked(days, days[0], {}) && !unlocked(days, days[1], {}));
+const done1 = { '1-fill': ten, '1-vien': ten, '1-envi': ten };
+assert(unlocked(days, days[1], done1) && !unlocked(days, days[2], done1));
+assert(!unlocked(days, days[1], { ...done1, '1-envi': ten.slice(1) }));
 assert.strictEqual(dayStat(days, days[6], {}).total, 60);
 assert(dayStat(days, days[6], { '7-envi': words.map((w) => w.word) }).complete);
 

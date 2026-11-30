@@ -1,4 +1,4 @@
 # Chỉ đăng các file của app, không đăng tài liệu và test.
 [build]
-  command = "node test.js && mkdir -p dist/data dist/icons && cp index.html style.css app.js sw.js manifest.json dist/ && cp data/lessons.json dist/data/ && cp icons/*.png dist/icons/"
+  command = "node test.js && mkdir -p dist/data dist/icons dist/push/onesignal && cp index.html style.css app.js sw.js manifest.json dist/ && cp data/lessons.json dist/data/ && cp icons/*.png dist/icons/ && cp push/onesignal/OneSignalSDKWorker.js dist/push/onesignal/"
   publish = "dist"

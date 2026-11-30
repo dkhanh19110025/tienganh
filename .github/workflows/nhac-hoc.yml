@@ -1,0 +1,16 @@
+name: Nhắc học hằng ngày
+on:
+  schedule:
+    # Giờ UTC. 12:53 UTC = 19:53 Việt Nam, đặt sớm vì GitHub hay chạy trễ.
+    - cron: '53 12 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  nhac:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node notify.js
+        env:
+          ONESIGNAL_API_KEY: ${{ secrets.ONESIGNAL_API_KEY }}

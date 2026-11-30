@@ -34,6 +34,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .tile.current { border-color: var(--fill); }
 .tile.current .badge { background: var(--fill); color: #fff; }
 .tile.done .badge { background: var(--ok-bg); color: var(--ok); }
+.tile.locked { background: var(--bg); color: var(--muted); box-shadow: none; border-style: dashed; }
+.tile.locked:active { transform: none; }
+.tile.locked:hover { border-color: var(--border); }
 .tile.done small { color: var(--ok); font-weight: 600; }
 
 .hero { padding: 18px 20px; border-radius: 24px; background: var(--muted-bg); color: var(--text); }

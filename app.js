@@ -1,4 +1,6 @@
 const BASE_KEY = 'tienganh-progress';
+// App ID của OneSignal (công khai được). Để trống thì tắt phần thông báo. KHÔNG để REST API Key ở đây.
+const ONESIGNAL_APP_ID = '';
 const MODES = { fill: 'Điền từ', vien: 'Dịch Việt → Anh', envi: 'Dịch Anh → Việt' };
 
 // Không phân biệt hoa thường; khoảng cách giữa các từ phải đúng, chỉ bỏ cách thừa và dấu câu cuối.
@@ -18,6 +20,9 @@ function dayStat(days, day, typed) {
   const done = total - parts.reduce((sum, p) => sum + p.left.length, 0);
   return { parts, done, total, complete: total > 0 && done === total };
 }
+
+// Chỉ mở một ngày khi mọi ngày trước đó đã hoàn thành.
+const unlocked = (days, day, typed) => days.filter((d) => d.day < day.day).every((d) => dayStat(days, d, typed).complete);
 
 const shuffle = (a) => {
   const r = [...a];
@@ -48,7 +53,7 @@ function makeQuiz(words, pool, count) {
 
 const passed = (s) => Boolean(s) && s.score / s.total >= 0.7;
 
-if (typeof module !== 'undefined') module.exports = { makeQuiz, clash, passed, norm, check, dayStat };
+if (typeof module !== 'undefined') module.exports = { makeQuiz, clash, passed, norm, check, dayStat, unlocked, ONESIGNAL_APP_ID };
 
 if (typeof document !== 'undefined') {
   const view = document.getElementById('view');
@@ -113,6 +118,7 @@ if (typeof document !== 'undefined') {
     food: '<path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18M19 21V3c-3 1-4 5-4 10h4"/>',
     cup: '<path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5ZM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/>',
     trophy: '<path d="M8 4h8v6a4 4 0 0 1-8 0ZM8 6H4a4 4 0 0 0 4 5M16 6h4a4 4 0 0 1-4 5M12 14v4M8 21h8M10 18h4"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     next: '<path d="m9 5 7 7-7 7"/>',
     back: '<path d="m15 5-7 7 7 7"/>',
     pen: '<path d="M4 20h4L19 9l-4-4L4 16ZM13.5 6.5l4 4"/>',
@@ -124,6 +130,8 @@ if (typeof document !== 'undefined') {
   const link = (href, text, cls = '') => `<a class="btn ${cls}" href="${href}">${text}</a>`;
   const tile = (href, name, title, sub, cls = '') => `<a class="tile ${cls}" href="${href}"><span class="badge">${icon(name)}</span>
     <span class="grow"><strong>${title}</strong><small>${sub}</small></span>${icon('next')}</a>`;
+  const lockedTile = (title, sub) => `<div class="tile locked"><span class="badge">${icon('lock')}</span>
+    <span class="grow"><strong>${title}</strong><small>${sub}</small></span></div>`;
   const back = (href, text) => `<a class="back" href="${href}">${icon('back')}${text}</a>`;
   const bar = (value, max, label) => `<div class="bar" role="progressbar" aria-label="${label}" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${value}"><i style="width:${max ? (value / max) * 100 : 0}%"></i></div>`;
   const scoreText = (s) => (s ? `Cao nhất ${s.score}/${s.total}` : 'Chưa làm');
@@ -139,6 +147,7 @@ if (typeof document !== 'undefined') {
   function learn() {
     const current = days.find((d) => !stat(d).complete);
     view.innerHTML = '<h1>Học tiếng Anh</h1>' + summary() + '<h2>Bài học</h2>' + days.map((d) => {
+      if (!unlocked(days, d, loadTyped())) return lockedTile(d.topic, `Ngày ${d.day} · Xong ngày ${d.day - 1} để mở`);
       const s = stat(d);
       const status = !s.done && d === current ? 'Học tiếp ở đây' : statusText(s);
       return tile(`#day/${d.day}`, DAY_ICONS[d.day - 1] || 'cards', d.topic, `Ngày ${d.day} · ${status}`,
@@ -225,7 +234,7 @@ if (typeof document !== 'undefined') {
               : `<b lang="en">${w.word}</b> ${w.ipa}<small>${w.meaning}</small>`}</span>${listen(w.word)}</p>
           ${mode === 'fill'
             ? `<p lang="en">${esc(w.fill.replace('___', w.word))}</p><p>${esc(w.why)}</p>${ok && norm(text) !== norm(w.word) ? `<p>Được tính đúng. Từ của bài là "${w.word}".</p>` : ''}`
-            : `<p>Ví dụ: <span lang="en">${esc(w.example)}</span><small>${esc(w.exampleVi)}</small></p>`}
+            : `<p class="spoken"><span class="grow">Ví dụ: <span lang="en">${esc(w.example)}</span><small>${esc(w.exampleVi)}</small></span>${listen(w.example)}</p>`}
           ${saved ? '' : '<p role="alert">Không lưu được tiến độ trên máy này.</p>'}</div>
           <button class="btn primary dock" id="next">Tiếp</button>`;
         const next = view.querySelector('#next');
@@ -354,12 +363,57 @@ if (typeof document !== 'undefined') {
         : '<p class="note">Hoàn thành một ngày học để mở phần ôn từ đã nhớ.</p>');
   }
 
+  // Thông báo qua OneSignal, chỉ tải khi đã điền App ID.
+  let push = null;
+  if (ONESIGNAL_APP_ID) {
+    window.OneSignalDeferred = [async (os) => {
+      // Worker nằm ở thư mục riêng để không đè lên sw.js.
+      await os.init({ appId: ONESIGNAL_APP_ID, serviceWorkerPath: 'push/onesignal/OneSignalSDKWorker.js', serviceWorkerParam: { scope: '/push/onesignal/' } });
+      push = os;
+      const refresh = () => { if (location.hash === '#progress' && days.length) progress(); };
+      os.User.PushSubscription.addEventListener('change', refresh);
+      refresh();
+    }];
+    const sdk = document.createElement('script');
+    sdk.src = 'https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';
+    sdk.defer = true;
+    document.head.append(sdk);
+  }
+
+  const reminder = () => {
+    if (!ONESIGNAL_APP_ID) return '';
+    const body = !push ? '<p class="note">Đang tải phần thông báo (cần có mạng).</p>'
+      : !push.Notifications.isPushSupported() ? '<p class="note">Trên iPhone (iOS 16.4 trở lên): thêm app vào màn hình chính rồi mở từ biểu tượng để bật thông báo.</p>'
+        : push.User.PushSubscription.optedIn ? '<p class="muted">Thông báo đang bật.</p><button class="btn" id="push">Tắt thông báo</button>'
+          : '<button class="btn primary" id="push">Bật thông báo</button>';
+    return `<h2>Nhắc học lúc 20:00</h2>${body}<p class="muted" id="push-status" role="status"></p>`;
+  };
+
+  function bindReminder() {
+    const button = view.querySelector('#push');
+    if (!button) return;
+    button.onclick = async () => {
+      const sub = push.User.PushSubscription;
+      const turnOn = !sub.optedIn;
+      button.disabled = true;
+      try {
+        await (turnOn ? sub.optIn() : sub.optOut());
+        progress();
+        if (turnOn && !push.Notifications.permission) view.querySelector('#push-status').textContent = 'Chưa được cho phép. Hãy bật thông báo cho app trong Cài đặt của máy.';
+      } catch {
+        button.disabled = false;
+        view.querySelector('#push-status').textContent = 'Không đổi được thông báo. Kiểm tra mạng rồi thử lại.';
+      }
+    };
+  }
+
   function progress() {
     view.innerHTML = '<h1>Tiến độ</h1>' + summary() + '<h2>Từng ngày</h2><ul class="list">' + days.map((d) => {
       const s = stat(d);
       return `<li><span class="split"><strong>Ngày ${d.day}</strong><span class="muted">${s.done}/${s.total}${s.complete ? ' · Hoàn thành' : ''}</span></span>
         <small>${d.topic}</small>${bar(s.done, s.total, `Tiến độ ngày ${d.day}`)}</li>`;
-    }).join('') + '</ul>';
+    }).join('') + '</ul>' + reminder();
+    bindReminder();
   }
 
   function route() {
@@ -367,7 +421,9 @@ if (typeof document !== 'undefined') {
     const pages = { learn, review, progress, qa, type: () => type(arg, Number(extra)), day: () => day(Number(arg)), cards: () => cards(Number(arg)), quiz: () => quiz(arg) };
     window.scrollTo(0, 0);
     if (canSpeak) speechSynthesis.cancel();
-    (pages[page] || learn)();
+    // Chặn cả khi gõ thẳng địa chỉ của ngày đang khóa.
+    const target = findDay(Number(page === 'type' ? extra : arg));
+    (target && !unlocked(days, target, loadTyped()) ? learn : pages[page] || learn)();
     const tab = page === 'review' || arg === 'learned' ? 'review' : page === 'progress' ? 'progress' : 'learn';
     document.querySelectorAll('nav a').forEach((a) => (a.hash === `#${tab}` ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   }
