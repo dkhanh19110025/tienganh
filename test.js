@@ -15,11 +15,9 @@ for (const d of days.slice(0, 6)) {
   assert.strictEqual(d.words.length, 10);
   assert.strictEqual(d.phrases.length, 3);
   assert(d.phrases.every((x) => x.en && x.vi));
-  assert.strictEqual(d.dialogue[0].speaker, 'A');
-  assert(d.dialogue.every((l) => /^[AB]$/.test(l.speaker) && l.en && l.vi));
 }
 for (const w of words) {
-  for (const f of ['word', 'ipa', 'meaning', 'example', 'fill', 'why', 'vi']) assert(w[f], `${w.word}: thiếu ${f}`);
+  for (const f of ['word', 'ipa', 'meaning', 'example', 'exampleVi', 'fill', 'why', 'vi']) assert(w[f], `${w.word}: thiếu ${f}`);
   assert.strictEqual(w.fill.split('___').length, 2, `${w.word}: câu điền cần đúng một ___`);
   // Câu hỏi không được lộ đáp án.
   for (const a of [w.word, ...(w.also || [])]) assert(!new RegExp(`\\b${a}\\b`, 'i').test(w.fill) || w.word === 'hello', `${w.word}: câu điền lộ "${a}"`);

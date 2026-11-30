@@ -167,8 +167,7 @@ if (typeof document !== 'undefined') {
     view.innerHTML = head + warmUp +
       tile(`#cards/${n}`, 'cards', '1. Học từ mới', `${d.words.length} thẻ từ vựng`) +
       s.parts.map((part, k) => typeTile(d, part, `${k + 2}. `)).join('') +
-      tile(`#talk/${n}`, 'talk', '5. Đóng vai', 'Luyện nói theo hội thoại') +
-      tile(`#quiz/${n}`, 'quiz', '6. Quiz luyện thêm', scoreText(load()[n])) +
+      tile(`#quiz/${n}`, 'quiz', '5. Quiz luyện thêm', scoreText(load()[n])) +
       '<h2>Câu giao tiếp</h2><ul class="list">' + d.phrases.map((x) => item(x.en, '', x.vi)).join('') +
       '</ul><h2>Từ mới</h2><ul class="list">' + d.words.map((w) => item(w.word, w.ipa, w.meaning)).join('') + '</ul>';
   }
@@ -221,10 +220,12 @@ if (typeof document !== 'undefined') {
         view.querySelector('#result').innerHTML = `<div class="answer ${ok ? 'ok-box' : 'bad-box'}">
           <strong>${ok ? 'Đúng ✓' : 'Sai ✗'}</strong>
           <p>Bạn gõ: <b>${esc(text.trim())}</b>${other ? `<small>${mode === 'envi' ? `Đó là nghĩa của "${other.word}".` : `"${other.word}" nghĩa là "${other.meaning}".`}</small>` : ''}</p>
-          <p class="spoken"><span class="grow">Đáp án: <b lang="en">${w.word}</b> ${w.ipa}<small>${mode === 'envi' ? w.accept.join(' / ') : w.meaning}</small></span>${listen(w.word)}</p>
+          <p class="spoken"><span class="grow">Đáp án: ${mode === 'envi'
+              ? `<b>${w.meaning}</b><small>Chấp nhận: ${w.accept.join(' / ')}</small><small><span lang="en">${w.word}</span> ${w.ipa}</small>`
+              : `<b lang="en">${w.word}</b> ${w.ipa}<small>${w.meaning}</small>`}</span>${listen(w.word)}</p>
           ${mode === 'fill'
             ? `<p lang="en">${esc(w.fill.replace('___', w.word))}</p><p>${esc(w.why)}</p>${ok && norm(text) !== norm(w.word) ? `<p>Được tính đúng. Từ của bài là "${w.word}".</p>` : ''}`
-            : `<p>Ví dụ: <span lang="en">${esc(w.example)}</span></p>`}
+            : `<p>Ví dụ: <span lang="en">${esc(w.example)}</span><small>${esc(w.exampleVi)}</small></p>`}
           ${saved ? '' : '<p role="alert">Không lưu được tiến độ trên máy này.</p>'}</div>
           <button class="btn primary dock" id="next">Tiếp</button>`;
         const next = view.querySelector('#next');
@@ -346,38 +347,11 @@ if (typeof document !== 'undefined') {
     draw();
   }
 
-  function talk(n, role = '') {
-    const d = findDay(n);
-    if (!d?.dialogue.length) return learn();
-    view.innerHTML = `${back(`#day/${n}`, `Ngày ${n}`)}<h1>Đóng vai</h1>
-      <p class="muted">Chọn vai của bạn. Nhìn tiếng Việt, nói tiếng Anh, rồi chạm để kiểm tra.</p>
-      <div class="segment" role="group" aria-label="Chọn vai">${['A', 'B', ''].map((r) => `<button aria-pressed="${r === role}" data-role="${r}">${r ? `Vai ${r}` : 'Xem hết'}</button>`).join('')}</div>
-      <div class="chat">` +
-      d.dialogue.map((l, k) => {
-        const mine = l.speaker === role;
-        const who = `<span class="who">${l.speaker}${mine ? ' · bạn' : ''}</span>`;
-        const cls = `bubble ${l.speaker === 'B' ? 'right' : ''}`;
-        return mine
-          ? `<button class="${cls} mine" data-line="${k}">${who}<strong>Chạm để xem câu</strong><small>${l.vi}</small></button>`
-          : `<div class="${cls}">${who}<strong lang="en">${l.en}</strong><small>${l.vi}</small>${listen(l.en)}</div>`;
-      }).join('') + '</div>';
-    view.querySelectorAll('[data-role]').forEach((b) => b.onclick = () => talk(n, b.dataset.role));
-    view.querySelectorAll('[data-line]').forEach((b) => b.onclick = () => {
-      const line = b.querySelector('strong');
-      line.lang = 'en';
-      line.textContent = d.dialogue[b.dataset.line].en;
-      // Nút nghe đặt ngoài vì không được lồng nút trong nút.
-      if (!b.classList.contains('shown')) b.insertAdjacentHTML('afterend', listen(line.textContent).replace('class="say"', 'class="say end"'));
-      b.classList.add('shown');
-    });
-  }
-
   function review() {
     const count = learnedWords().length;
     view.innerHTML = '<h1>Ôn tập</h1>' +
       (count ? tile('#quiz/learned', 'cards', 'Ôn từ đã nhớ', `Quiz từ ${count} từ của các ngày đã hoàn thành`, 'current')
-        : '<p class="note">Hoàn thành một ngày học để mở phần ôn từ đã nhớ.</p>') +
-      '<h2>Đóng vai</h2>' + days.filter((x) => x.dialogue.length).map((x) => tile(`#talk/${x.day}`, 'talk', x.topic, `Ngày ${x.day}`)).join('');
+        : '<p class="note">Hoàn thành một ngày học để mở phần ôn từ đã nhớ.</p>');
   }
 
   function progress() {
@@ -390,7 +364,7 @@ if (typeof document !== 'undefined') {
 
   function route() {
     const [page, arg, extra] = location.hash.slice(1).split('/');
-    const pages = { learn, review, progress, qa, type: () => type(arg, Number(extra)), day: () => day(Number(arg)), cards: () => cards(Number(arg)), quiz: () => quiz(arg), talk: () => talk(Number(arg)) };
+    const pages = { learn, review, progress, qa, type: () => type(arg, Number(extra)), day: () => day(Number(arg)), cards: () => cards(Number(arg)), quiz: () => quiz(arg) };
     window.scrollTo(0, 0);
     if (canSpeak) speechSynthesis.cancel();
     (pages[page] || learn)();

@@ -26,6 +26,7 @@ Các file `*-duyet.md` trên máy là bản nháp tuần 1, đã cũ, app không
           "ipa": "/ˌɡʊdˈbaɪ/",
           "meaning": "tạm biệt",
           "example": "Goodbye, see you soon.",
+          "exampleVi": "Tạm biệt, hẹn sớm gặp lại.",
           "fill": "I'm leaving now. ___, see you next week!",
           "why": "Mình đi đây. Tạm biệt, hẹn gặp tuần sau!",
           "vi": "tạm biệt",
@@ -33,8 +34,7 @@ Các file `*-duyet.md` trên máy là bản nháp tuần 1, đã cũ, app không
           "also": ["bye"]
         }
       ],
-      "phrases": [{ "en": "...", "vi": "..." }],
-      "dialogue": [{ "speaker": "A", "en": "...", "vi": "..." }]
+      "phrases": [{ "en": "...", "vi": "..." }]
     }
   ],
   "questions": [{ "day": 1, "q": "What's your name?", "sample": "My name is Nam." }]
@@ -45,6 +45,7 @@ Các file `*-duyet.md` trên máy là bản nháp tuần 1, đã cũ, app không
 |---|---|---|
 | `word`, `ipa`, `meaning`, `example` | flashcard, danh sách, quiz, đáp án | IPA giọng Anh |
 | `fill` | trang Điền từ | đúng một chỗ `___`, không lộ đáp án |
+| `exampleVi` | đáp án trang dịch | tiếng Việt: dịch câu `example` |
 | `why` | giải thích sau câu điền từ | tiếng Việt: dịch câu và manh mối |
 | `vi` | đề trang Việt → Anh | không trùng giữa các từ |
 | `accept` | đáp án trang Anh → Việt và ngày 7 | liệt kê đủ cách nói đúng, gồm cả hai kiểu bỏ dấu (khỏe, khoẻ; hóa, hoá) |
@@ -53,7 +54,7 @@ Các file `*-duyet.md` trên máy là bản nháp tuần 1, đã cũ, app không
 ## Quy tắc soạn
 
 1. Trình độ cơ bản, từ vựng và giao tiếp hằng ngày.
-2. Tuần có 7 ngày: ngày 1–6 mỗi ngày **10 từ**, 3 câu giao tiếp, 1 hội thoại A/B (A mở lời) có dịch. Ngày 7 để `words`, `phrases`, `dialogue` rỗng.
+2. Tuần có 7 ngày: ngày 1–6 mỗi ngày **10 từ**, 3 câu giao tiếp. Ngày 7 để `words`, `phrases` rỗng.
 3. 60 từ không trùng nhau.
 4. Câu điền từ không có gợi ý tiếng Việt, nên ngữ cảnh phải đủ rõ để chỉ ra một đáp án. Thử thay các từ khác cùng ngày vào chỗ trống: nếu vẫn đúng thì viết lại hoặc thêm vào `also`.
 5. Câu hỏi đáp: khoảng 4 câu mỗi ngày, dùng từ đã học, có câu trả lời mẫu.

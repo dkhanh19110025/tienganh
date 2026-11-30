@@ -43,7 +43,7 @@ icons/icon-512.png
 
 ## 5. Lịch học 1 tuần
 
-10 từ mới mỗi ngày, khoảng 20 phút: ôn 5 phút, học từ mới 10 phút, đặt câu hoặc đóng vai 5 phút.
+10 từ mới mỗi ngày, khoảng 20 phút: ôn 5 phút, học từ mới 10 phút, đặt câu 5 phút.
 
 | Ngày | Nội dung                          | Từ mới |
 | ---- | --------------------------------- | ------ |
@@ -53,14 +53,14 @@ icons/icon-512.png
 | 4    | Hỏi thăm, xã giao (phần 2)        | 10     |
 | 5    | Ăn uống, gọi món (phần 1)         | 10     |
 | 6    | Ăn uống, gọi món (phần 2)         | 10     |
-| 7    | Ôn tập: quiz tổng hợp và đóng vai | 0      |
+| 7    | Ôn tập: quiz tổng hợp             | 0      |
 
 Chủ đề thêm sau: thời gian và lịch hẹn, mua sắm, đi lại, gia đình và bạn bè, sở thích, cảm xúc và sức khỏe.
 
 ## 6. Nội dung
 
-- Mỗi từ: từ, phiên âm (IPA), nghĩa, câu ví dụ.
-- Mỗi ngày học mới: 10 từ, 2–3 câu giao tiếp, 1 hội thoại ngắn có dịch.
+- Mỗi từ: từ, phiên âm (IPA), nghĩa, câu ví dụ có dịch.
+- Mỗi ngày học mới: 10 từ, 2–3 câu giao tiếp.
 - Danh sách từ tham khảo NGSL (giấy phép CC BY-SA 4.0, cần ghi nguồn).
 - Phiên âm ghi sẵn trong dữ liệu, cần rà lại trước khi dùng.
 
@@ -77,22 +77,11 @@ Chủ đề thêm sau: thời gian và lịch hẹn, mua sắm, đi lại, gia �
           "word": "hello",
           "ipa": "/həˈləʊ/",
           "meaning": "xin chào",
-          "example": "Hello, I'm Lan."
+          "example": "Hello, I'm Lan.",
+          "exampleVi": "Xin chào, mình là Lan."
         }
       ],
-      "phrases": [{ "en": "Nice to meet you.", "vi": "Rất vui được gặp bạn." }],
-      "dialogue": [
-        {
-          "speaker": "A",
-          "en": "Hello! What's your name?",
-          "vi": "Xin chào! Bạn tên gì?"
-        },
-        {
-          "speaker": "B",
-          "en": "I'm Nam. Nice to meet you.",
-          "vi": "Mình là Nam. Rất vui được gặp bạn."
-        }
-      ]
+      "phrases": [{ "en": "Nice to meet you.", "vi": "Rất vui được gặp bạn." }]
     }
   ]
 }
@@ -108,7 +97,7 @@ Mỗi ngày còn thiếu 5 từ.
 
 ### Giai đoạn 0: Nội dung
 
-- [ ] Soạn đủ 10 từ, câu giao tiếp, hội thoại cho ngày 1 đến ngày 6
+- [ ] Soạn đủ 10 từ, câu giao tiếp cho ngày 1 đến ngày 6
 - [ ] Tôi duyệt nội dung
 - [ ] Chuyển vào `data/lessons.json`
 
@@ -118,7 +107,6 @@ Mỗi ngày còn thiếu 5 từ.
 - [ ] Danh sách bài theo ngày
 - [ ] Flashcard
 - [ ] Quiz trắc nghiệm, gồm quiz tổng hợp ngày 7
-- [ ] Màn hội thoại để đóng vai
 - [ ] Lưu tiến độ
 - [ ] `manifest.json`, icon, thẻ meta cho iPhone
 - [ ] `sw.js` để mở được khi không có mạng
