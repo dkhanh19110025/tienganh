@@ -83,6 +83,27 @@ if (typeof document !== 'undefined') {
     return write(`${key}-typed`, t);
   };
   const stat = (d) => dayStat(days, d, loadTyped());
+  // Sổ ghi chú chung, mở từ nút nổi ở mọi trang.
+  const NOTES = `${BASE_KEY}-notes`;
+  const noteBox = document.getElementById('note-text');
+  const sheet = document.getElementById('note-sheet');
+  const openNote = (open) => {
+    sheet.hidden = !open;
+    if (open) { noteBox.value = read(NOTES).text || ''; noteBox.focus(); }
+  };
+  document.getElementById('note-btn').onclick = () => openNote(true);
+  document.getElementById('note-close').onclick = () => openNote(false);
+  sheet.onclick = (e) => { if (e.target === sheet) openNote(false); };
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') openNote(false); });
+  noteBox.oninput = () => write(NOTES, { text: noteBox.value });
+  // Bàn phím điện thoại che khung: đặt khung ngay trên bàn phím khi nó mở.
+  const panel = sheet.querySelector('.sheet');
+  const lift = () => {
+    const v = window.visualViewport;
+    const kb = v ? window.innerHeight - v.height - v.offsetTop : 0;
+    panel.style.bottom = kb > 100 ? `${kb + 8}px` : '';
+  };
+  if (window.visualViewport) visualViewport.addEventListener('resize', lift);
 
   const findDay = (n) => days.find((d) => d.day === n);
   const allWords = () => days.flatMap((d) => d.words);
@@ -146,7 +167,7 @@ if (typeof document !== 'undefined') {
 
   function learn() {
     const current = days.find((d) => !stat(d).complete);
-    view.innerHTML = '<h1>Học tiếng Anh</h1>' + summary() + '<h2>Bài học</h2>' + days.map((d) => {
+    view.innerHTML = '<h1 class="sr">Học tiếng Anh</h1>' + summary() + '<h2>Bài học</h2>' + days.map((d) => {
       if (!unlocked(days, d, loadTyped())) return lockedTile(d.topic, `Ngày ${d.day} · Xong ngày ${d.day - 1} để mở`);
       const s = stat(d);
       const status = !s.done && d === current ? 'Học tiếp ở đây' : statusText(s);
@@ -175,8 +196,8 @@ if (typeof document !== 'undefined') {
     const warmUp = n > 1 && !s.complete ? tile(`#cards/${n - 1}`, 'cards', 'Ôn 5 phút trước', `Xem lại từ của ngày ${n - 1}`, 'current') : '';
     view.innerHTML = head + warmUp +
       tile(`#cards/${n}`, 'cards', '1. Học từ mới', `${d.words.length} thẻ từ vựng`) +
-      s.parts.map((part, k) => typeTile(d, part, `${k + 2}. `)).join('') +
-      tile(`#quiz/${n}`, 'quiz', '5. Quiz luyện thêm', scoreText(load()[n])) +
+      tile(`#quiz/${n}`, 'quiz', '2. Bài làm', scoreText(load()[n])) +
+      s.parts.map((part, k) => typeTile(d, part, `${k + 3}. `)).join('') +
       '<h2>Câu giao tiếp</h2><ul class="list">' + d.phrases.map((x) => item(x.en, '', x.vi)).join('') +
       '</ul><h2>Từ mới</h2><ul class="list">' + d.words.map((w) => item(w.word, w.ipa, w.meaning)).join('') + '</ul>';
   }
@@ -276,13 +297,17 @@ if (typeof document !== 'undefined') {
   function cards(n) {
     const words = findDay(n)?.words;
     if (!words?.length) return learn();
-    const queue = shuffle(words);
+    let queue = shuffle(words);
+    const hist = []; // các hàng đợi trước đó, để bấm "quay lại"
+    const step = (change) => { hist.push([...queue]); change(); draw(); };
+    const undo = () => { queue = hist.pop(); draw(); };
     const draw = () => {
       const top = back(`#day/${n}`, `Ngày ${n}`);
       if (!queue.length) {
         view.innerHTML = `${top}<div class="result"><h1>Đã nhớ hết ${words.length} từ</h1></div>
-          ${link(`#type/fill/${n}`, 'Làm bài điền từ', 'primary')}<button class="btn" id="again">Học lại</button>`;
+          ${link(`#quiz/${n}`, 'Làm quiz luyện thêm', 'primary')}<button class="btn" id="undo">Xem lại thẻ trước</button><button class="btn" id="again">Học lại</button>`;
         view.querySelector('#again').onclick = () => cards(n);
+        view.querySelector('#undo').onclick = undo;
         return;
       }
       const w = queue[0];
@@ -291,14 +316,15 @@ if (typeof document !== 'undefined') {
         <button class="flash" id="flip"><span class="face front"><strong lang="en">${w.word}</strong><span class="muted">${w.ipa}</span><small>Chạm để xem nghĩa</small></span>
         <span class="face rear"><strong>${w.meaning}</strong><span class="example"${canSpeak ? ` data-say="${esc(w.example)}"` : ''}><span lang="en">${w.example}</span>${canSpeak ? icon('sound') : ''}</span><span class="muted">${w.exampleVi}</span><small>Chạm để lật lại</small></span></button>
         <div class="listen-row">${listen(w.word)}${listen(w.example)}</div>
-        <div class="row dock"><button class="btn" id="again">Chưa nhớ</button><button class="btn primary" id="known">Đã nhớ</button></div>`;
+        <div class="row dock"><button class="btn undo" id="undo" aria-label="Quay lại thẻ trước"${hist.length ? '' : ' disabled'}>${icon('back')}</button><button class="btn" id="again">Chưa nhớ</button><button class="btn primary" id="known">Đã nhớ</button></div>`;
       // Nút nghe thứ hai đọc câu ví dụ, ghi chữ để phân biệt.
       view.querySelectorAll('.listen-row .say').forEach((b, k) => b.append(k ? 'Câu ví dụ' : 'Từ'));
       const flip = view.querySelector('#flip');
       // Chạm vào câu ví dụ thì chỉ đọc (listener data-say ở trên), không lật thẻ.
       flip.onclick = (e) => { if (!e.target.closest('[data-say]')) flip.classList.toggle('flipped'); };
-      view.querySelector('#again').onclick = () => { queue.push(queue.shift()); draw(); };
-      view.querySelector('#known').onclick = () => { queue.shift(); draw(); };
+      view.querySelector('#again').onclick = () => step(() => queue.push(queue.shift()));
+      view.querySelector('#known').onclick = () => step(() => queue.shift());
+      view.querySelector('#undo').onclick = undo;
     };
     draw();
   }

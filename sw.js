@@ -1,5 +1,5 @@
 const CACHE = 'tienganh-v1';
-const FILES = ['./', 'index.html', 'style.css', 'app.js', 'data/lessons.json', 'manifest.json', 'icons/icon-180.png', 'icons/icon-512.png'];
+const FILES = ['./', 'index.html', 'style.css', 'app.js', 'pet.js', 'data/lessons.json', 'manifest.json', 'icons/icon-180.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
